@@ -127,6 +127,7 @@ days is 14;
 | `compiler.py` | `translate(source)` принимает текст и возвращает готовую строку TOML. |
 | `grammar.py` | `parse` строит дерево. `_grammar` соединяет правила, `_mark` распознаёт знаки. |
 | `grammar.py` | `_string`, `_comment`, `_collection`, `_expression` — строки, комментарии, коллекции, выражения. |
+| `grammar.py` | `_missing_argument` указывает место пропущенного аргумента в выражении. |
 | `model.py` | `Document`, `Binding`, `Name`, `Table` и `Call` хранят объявления, ключи и узлы выражений. |
 | `evaluate.py` | `Evaluator.document`, `value`, `_bind` и `_call` вычисляют значения, имена и операции документа. |
 | `toml_writer.py` | `dumps` собирает TOML, `_sections` выводит секции, `_inline` записывает значения в строке. |

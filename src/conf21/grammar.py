@@ -36,12 +36,20 @@ def _collection(opening, item, closing):
     return _mark(opening) - items - _mark(closing)
 
 
+def _missing_argument(source, offset, tokens):
+    """Указать на закрывающую черту, встретившуюся вместо аргумента."""
+    raise at(source, offset, "пропущен аргумент перед '|'")
+
+
 def _expression(value):
     """Разобрать сложение и две записи функции min."""
-    add = pp.Literal("+") - value - value
+    plus, minimum_op = pp.Literal("+"), pp.Keyword("min")
+    closing = pp.Literal("|") + ~(plus | minimum_op)
+    argument = closing.set_parse_action(_missing_argument) | value
+    add = plus - argument - argument
     more = pp.ZeroOrMore(_mark(",") - value)
     call = _mark("(") - value - _mark(",") - value - more - _mark(")")
-    minimum = pp.Keyword("min") - (call | (value + value))
+    minimum = minimum_op - (call | (argument - argument))
     body = (add | minimum).set_name("'+' или 'min'")
     expression = _mark("|") - body - _mark("|")
     return expression.set_parse_action(
@@ -90,5 +98,5 @@ def parse(source: str) -> Document:
         expected = error.msg.removeprefix("Expected ")
         message = f"синтаксическая ошибка, ожидается {expected}"
         raise at(source, error.loc, message) from None
-    root = tokens[1] if len(tokens) > 1 else None
-    return Document(tuple(tokens[0]), root)
+    declarations, *values = tokens
+    return Document(tuple(declarations), values[0] if values else None)

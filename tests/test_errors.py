@@ -36,6 +36,14 @@ class ErrorTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ConfigError):
                 translate(text)
 
+    def test_missing_operand_points_to_closing_bar(self):
+        cases = [("|+ 1|", 5), ("|min 5|", 7), ("|+ 1 |min 3||", 12)]
+        for text, column in cases:
+            with self.subTest(text=text):
+                message = f"столбец {column}: пропущен аргумент"
+                with self.assertRaisesRegex(ConfigError, message):
+                    translate(text)
+
     def test_unterminated_lexemes(self):
         for text, fragment in [
             ("\n{{! строка", "Строка 2, столбец 1: незакрытый комментарий"),
