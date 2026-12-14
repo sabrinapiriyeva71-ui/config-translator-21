@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage
+build/
+dist/
+*.whl
+*.zip
+*.pdf
+.idea/
+.vscode/
+.DS_Store
+/library.toml
+/greenhouse.toml
+/result.toml

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "config-translator-21"
+version = "1.0.0"
+description = "Перевод учебного конфигурационного языка варианта 21 в TOML"
+requires-python = ">=3.11"
+dependencies = ["pyparsing>=3.1,<4"]
+
+[project.scripts]
+cfg21 = "conf21.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
